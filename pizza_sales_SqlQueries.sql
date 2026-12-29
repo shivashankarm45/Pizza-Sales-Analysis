@@ -52,6 +52,13 @@ from pizza_sales
 where DATEPART(MONTH,order_date)=1
 group by pizza_sales.pizza_category
 
+ 
+-- by hour
+Select datepart(HOUR,pizza_sales.order_time) as Hours,COUNT(Distinct pizza_sales.order_id) as TotalOrders
+from pizza_sales
+group by datepart(HOUR,pizza_sales.order_time) 
+order by  datepart(HOUR,pizza_sales.order_time)
+
 
 -- percentage of sales by pizza size
 
